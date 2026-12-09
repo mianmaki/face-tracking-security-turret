@@ -1,0 +1,189 @@
+import cv2
+import math
+import serial
+import time
+from playsound3 import playsound
+
+ser = serial.Serial('COM7', 9600) # COM7 hardcoded, change if necessary
+
+webcam = cv2.VideoCapture(0) # 0 -> default webcam, change if necessary
+                                                          # my webcam resolution
+frame_width = int(webcam.get(cv2.CAP_PROP_FRAME_WIDTH))   # 640
+frame_height = int(webcam.get(cv2.CAP_PROP_FRAME_HEIGHT)) # 480
+                                                          # 4 : 3 ratio
+
+
+# fov calculation
+
+                     # meters
+distance_from_wall = 1.00
+visible_width      = 1.436
+
+# actual values in rad                                           # Deg
+fov_x = 2 * math.atan(visible_width / (2 * distance_from_wall))  # 71.4
+fov_y = 3 / 4 * fov_x                                            # 53.5
+
+# distances from webcam to corresponding servo, meters
+d_x = 0.20
+d_y = 0.16
+
+
+face_width = 0.137 # 13,7 cm, this is specifically my face width, can be changed, but the accuracy won't differ a lot
+
+haar_face_cascade = cv2.CascadeClassifier((cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'))
+
+def detect_face(img):
+    global face_center
+    global face_detected
+    global face_edge_R
+    global face_edge_L
+
+    face_cam = img
+
+    rectangle = haar_face_cascade.detectMultiScale(face_cam, scaleFactor = 1.1, minNeighbors = 7, minSize = (40, 40))
+
+    for (x, y, w, h) in rectangle:
+        face_center = (x + w / 2, y + h / 2)
+        cv2.rectangle(face_cam, (x, y), (x + w, y + h), (255, 255, 255), 4)
+        face_edge_L = x
+        face_edge_R = x + w
+        if all(i > 0 for i in (x, y, w, h)):
+            face_detected = True
+
+    return face_cam
+
+
+    # theta is the angle between camera center line and the pixel in question
+    # resolution and FOV have to be in the same plane (x or y)
+def find_theta(pixel, resolution, fov):
+    theta = math.atan2(2 * (resolution / 2 - pixel) * math.tan(fov / 2), resolution)
+    return theta
+
+def target_locked():
+    global previous_time
+    global play_target_locked
+
+    if play_target_locked and sound_state:
+        playsound('target-locked.mp3', False)
+        previous_time = time.time()
+        play_target_locked = False
+
+fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+out = cv2.VideoWriter('output.mp4', fourcc, 20.0, (frame_width, frame_height))
+
+previous_time = time.time()
+play_target_locked = True
+
+write_zero = True
+sound_state = 1
+
+while True:
+
+    face_detected = False
+    ret, frame = webcam.read()
+
+    if not ret:
+        break
+
+    frame = detect_face(frame)
+
+    out.write(frame)
+    cv2.imshow('Camera', frame)
+
+    if face_detected:
+
+        if ser.in_waiting > 0:
+            sound_state = ser.readline()[0] - 48
+
+        target_locked()
+        # face top left, both angles positive       bottom right, angles negative (in webcam view)
+        # angles 0 in the middle
+
+        # theta is the angle between the camera center line and the center of the face
+
+        theta_x = find_theta(face_center[0], frame_width, fov_x)
+        theta_y = find_theta(face_center[1], frame_height, fov_y)
+
+
+        # Calculating distance from webcam to face
+
+        theta_R = find_theta(face_edge_R, frame_width, fov_x)
+        theta_L = find_theta(face_edge_L, frame_width, fov_x)
+
+        both_left = face_edge_R - frame_width > 0 and face_edge_L - frame_width > 0
+        both_right = face_edge_R - frame_width < 0 and face_edge_L - frame_width < 0
+
+        if both_left or both_right:
+            face_angle = abs(theta_R - theta_L)
+
+        else:
+            face_angle = abs(theta_R) + abs(theta_L)
+
+
+        face_distance_x = face_width / (2 * math.tan(face_angle / 2))
+        face_distance = face_distance_x / math.cos(abs(theta_y))
+        face_distance_y = face_distance_x * math.tan(abs(theta_y))
+
+        # Calculating angles to turn servo to
+
+        # Horizontal, x
+
+        triangle_opp_xy = face_distance_x * math.sin(math.pi / 2 - abs(theta_x))
+        triangle_adj_x = face_distance_x * math.cos(math.pi / 2 - abs(theta_x))
+
+        if face_center[0] > frame_width / 2:
+            servo_angle_x = math.atan2(triangle_opp_xy, triangle_adj_x + d_x)
+
+        elif triangle_adj_x < d_x:
+            servo_angle_x = math.atan2(triangle_opp_xy, d_x - triangle_adj_x)
+
+        elif triangle_adj_x > d_x:
+            servo_angle_x = math.pi - math.atan2(triangle_opp_xy, triangle_adj_x - d_x)
+
+
+        # Vertical, y
+
+        triangle_adj_y = triangle_opp_xy / math.tan(math.pi / 2 - abs(theta_y))
+        
+        if face_center[1] < frame_height / 2:
+            servo_angle_y = math.atan2(triangle_opp_xy, triangle_adj_y + d_y)
+
+        elif triangle_adj_y < d_y:
+            servo_angle_y = math.atan2(triangle_opp_xy, d_y - triangle_adj_y)
+
+        elif triangle_adj_y > d_y:
+            servo_angle_y = math.pi - math.atan2(triangle_opp_xy, triangle_adj_y - d_y)
+
+        servo_angle_x = round(180 / math.pi * servo_angle_x)
+        servo_angle_y = round(180 / math.pi * servo_angle_y)
+
+        # figuring out whether the angles are numbers containing 1, 2 or 3
+        # digits, so C++ can tell how many digits to read
+
+        x_angle_length = len(str(servo_angle_x))
+        y_angle_length = len(str(servo_angle_y))
+
+        # bytes 1 and 2 are the amount of digits in each angle,
+        # which are followed by said angles (x then y for both)
+        data = f"{x_angle_length}{y_angle_length}{servo_angle_x}{servo_angle_y}\n"
+
+        data = bytes(data, "utf-8")
+
+        ser.write(data)
+        write_zero = True
+
+    else:
+        if write_zero:
+            ser.write(b"0")
+        write_zero = False
+        if time.time() - previous_time > 3: # checking to see if 3 seconds have passed since the last
+            play_target_locked = True       # time audio played, to prevent overlapping audio
+
+
+    if cv2.waitKey(1) == ord(' '): # press space to close camera and end the program
+        break
+
+
+webcam.release()
+out.release()
+cv2.destroyAllWindows()
