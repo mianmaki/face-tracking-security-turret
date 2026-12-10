@@ -20,7 +20,7 @@ const float max_freq_kHz = 2.0;       // alarm frequency cycles between 1.5-2.0 
 const float min_freq_kHz = 1.5;
 bool freq_increasing;                 // to know when to increase or decrease buzzer frequency
 
-int light_pwm = 1023;                 // pwm signal that drives flashlight, using analogWrite so 10-bit: 0-1023.
+int light_pwm = 1023;                 // pwm signal that drives flashlight, using analogWrite() so 10-bit: 0-1023.
 float duty_cycle = 0.5;               // duty cycle of buzzer driving square wave
 float frequency_kHz = 1.5;            // current square wave frequency
 unsigned long previous_time = 0;      // in microseconds. time of the previous update_buzzer() call
@@ -40,7 +40,7 @@ int idx = 0;                          // current index of data_serial when writi
 
 void setup() {
   Serial.begin(9600); 
-  SPI.begin(8, 3, 11);                // reconfiguring SPI pins for radio comms
+  SPI.begin(8, 3, 11);                // reconfiguring SPI pins for radio comms. (SCK, MISO, MOSI)
   radio.begin();
   radio.openReadingPipe(0, address);
   radio.startListening();

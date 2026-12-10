@@ -48,20 +48,6 @@ __pycache__/
 *.ilk
 
 
-# =========================
-# KiCad
-# =========================
-
-# Local project settings
-*.kicad_prl
-
-# Backup files
-*-backups/
-
-# Cache files
-fp-info-cache
-*-cache.lib
-
 
 # =========================
 # VS Code
@@ -95,3 +81,12 @@ Desktop.ini
 
 # Some random metadata for the sound file
 *:Zone.Identifier
+
+# Unnecessary KiCad stuff
+*.bak
+*.history/
+*.kicad_prl
+*.kicad_pcb
+*.lck
+
+# Most of this stuff is probably completely useless to have here but who cares it works i just asked for a .gitignore from chatgpt
