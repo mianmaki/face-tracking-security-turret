@@ -7,13 +7,16 @@ from playsound3 import playsound
 ser = serial.Serial('COM7', 9600) # COM7 hardcoded, change if necessary
 
 webcam = cv2.VideoCapture(0) # 0 -> default webcam, change if necessary
+
                                                           # my webcam resolution
 frame_width = int(webcam.get(cv2.CAP_PROP_FRAME_WIDTH))   # 640
 frame_height = int(webcam.get(cv2.CAP_PROP_FRAME_HEIGHT)) # 480
                                                           # 4 : 3 ratio
 
 
-# fov calculation
+# fov calculation cuz i couldn't find the official values anywhere. measurement done via the following:
+# set laptop exactly 1 meter away from a wall, align the laptop parallel with the wall, so that the farthest visible point on the webcam on either side horizontally
+# is exactly at the end of the wall, and measure the distance between the end of the wall and the point where the other edge of the webcam barely sees
 
                      # meters
 distance_from_wall = 1.00
@@ -21,9 +24,9 @@ visible_width      = 1.436
 
 # actual values in rad                                           # Deg
 fov_x = 2 * math.atan(visible_width / (2 * distance_from_wall))  # 71.4
-fov_y = 3 / 4 * fov_x                                            # 53.5
+fov_y = 3 / 4 * fov_x                                            # 53.5        # here i just hardcoded the ratio, can be changed to frame_height/frame_width on another setup
 
-# distances from webcam to corresponding servo, meters
+# distances from webcam to corresponding servo, meters. this is for my setup, needs to be manually measured on other setups
 d_x = 0.20
 d_y = 0.16
 
@@ -32,6 +35,7 @@ face_width = 0.137 # 13,7 cm, this is specifically my face width, can be changed
 
 haar_face_cascade = cv2.CascadeClassifier((cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'))
 
+# takes an image from the webcam and detects/doesn't a face, returns the coordinates of the center to face_center and updates face_detected accordingly. returns the image with a rectangle drawn around the face
 def detect_face(img):
     global face_center
     global face_detected
@@ -53,12 +57,13 @@ def detect_face(img):
     return face_cam
 
 
-    # theta is the angle between camera center line and the pixel in question
-    # resolution and FOV have to be in the same plane (x or y)
+# theta is the angle between camera center line and the pixel in question
+# resolution and FOV have to be in the same plane (x or y)
 def find_theta(pixel, resolution, fov):
     theta = math.atan2(2 * (resolution / 2 - pixel) * math.tan(fov / 2), resolution)
     return theta
 
+# plays a sound effect, if and only if a face is detected and if light and sound are turned on, as determined by the remote
 def target_locked():
     global previous_time
     global play_target_locked
@@ -71,12 +76,14 @@ def target_locked():
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 out = cv2.VideoWriter('output.mp4', fourcc, 20.0, (frame_width, frame_height))
 
+# measuring time since previous time audio played to prevent overlapping
 previous_time = time.time()
 play_target_locked = True
 
-write_zero = True
-sound_state = 0
+write_zero = True 
+sound_state = 0                  # identical to LB_state on the C++ code, determines whether audio is played
 
+# i'm not gonna explain this part, just the standard opencv stuff to get the camera working
 while True:
 
     face_detected = False
@@ -90,12 +97,15 @@ while True:
     out.write(frame) 
     cv2.imshow('Camera', frame)
 
+    # checking if the ESP has sent data, and updating sound_state accordingly
     if face_detected:
 
         if ser.in_waiting > 0:
             sound_state = ser.readline()[0] - 48
 
         target_locked()
+
+
         # face top left, both angles positive       bottom right, angles negative (in webcam view)
         # angles 0 in the middle
 
@@ -170,11 +180,12 @@ while True:
         data = bytes(data, "utf-8")
 
         ser.write(data)
-        write_zero = True
+        write_zero = True                   # writing a zero to ESP whenever a face isn't detected, this initializes the process if the next iteration doesn't detect a face
+                                            # making sure it only sends a zero once to prevent spam
 
     else:
         if write_zero:
-            ser.write(b"0")
+            ser.write(b"0")                 # lets the ESP know that no face is detected
         write_zero = False
         if time.time() - previous_time > 3: # checking to see if 3 seconds have passed since the last
             play_target_locked = True       # time audio played, to prevent overlapping audio

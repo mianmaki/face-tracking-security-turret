@@ -3565,6 +3565,16 @@
 	)
 	(wire
 		(pts
+			(xy 22.86 124.46) (xy 50.8 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00d4a6e5-a8ce-4a86-b6bf-67627c80f77d")
+	)
+	(wire
+		(pts
 			(xy 250.19 24.13) (xy 250.19 27.94)
 		)
 		(stroke
@@ -3572,16 +3582,6 @@
 			(type default)
 		)
 		(uuid "01472102-efd6-44c2-b949-60346f0b4495")
-	)
-	(wire
-		(pts
-			(xy 50.8 121.92) (xy 22.86 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01db118e-aa1d-4717-8eb0-a8c119f9adfa")
 	)
 	(wire
 		(pts
@@ -3955,16 +3955,6 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 124.46) (xy 19.05 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37812492-aa00-4941-97c7-48f8331293cc")
-	)
-	(wire
-		(pts
 			(xy 54.61 151.13) (xy 54.61 177.8)
 		)
 		(stroke
@@ -4035,16 +4025,6 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 121.92) (xy 22.86 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4632fd63-af6e-40f3-9fef-8cfe4dffd6d9")
-	)
-	(wire
-		(pts
 			(xy 259.08 66.04) (xy 259.08 82.55)
 		)
 		(stroke
@@ -4095,6 +4075,16 @@
 	)
 	(wire
 		(pts
+			(xy 19.05 121.92) (xy 50.8 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52c5e095-70c7-4fdb-a1bb-447c45882eb5")
+	)
+	(wire
+		(pts
 			(xy 234.95 106.68) (xy 240.03 106.68)
 		)
 		(stroke
@@ -4102,16 +4092,6 @@
 			(type default)
 		)
 		(uuid "53690d35-3645-414b-9900-bca9d9ebe584")
-	)
-	(wire
-		(pts
-			(xy 19.05 124.46) (xy 19.05 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "55448927-72f5-4c59-854a-2d862000faff")
 	)
 	(wire
 		(pts
@@ -4342,6 +4322,16 @@
 			(type default)
 		)
 		(uuid "8bdfe93d-36f3-4a34-89e3-15ab0d9edd05")
+	)
+	(wire
+		(pts
+			(xy 19.05 121.92) (xy 19.05 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cb54e93-f2c8-46e2-bb32-2898ae24b3f0")
 	)
 	(wire
 		(pts
@@ -4702,6 +4692,16 @@
 			(type default)
 		)
 		(uuid "f1694cb3-dc3a-4e8d-bf1f-05a1ff173f89")
+	)
+	(wire
+		(pts
+			(xy 22.86 167.64) (xy 22.86 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f16b80fd-15f6-4d65-8a0c-fa839b8ab00c")
 	)
 	(wire
 		(pts

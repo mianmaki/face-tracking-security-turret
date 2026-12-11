@@ -94,7 +94,7 @@ void read_serial() {
       face_detected = false;
     }
 
-    else if (character != '\n') {
+    else if (character != '\n') {            // manually writing integers to an array, since Serial.read() only reads one character at a time
       data_serial[idx] = character;
       idx++;
       if (check_for_zero) {
@@ -247,7 +247,8 @@ void read_RF() {
       int joy_y = read_int(joy_y_first, read_joy_y, data_RF);
 
       // moving servos according to current joystick placement.
-      // (0, 0) means joystick at top right and (1023, 1023) means bottom left
+      // (0, 0) means joystick at top right and (1023, 1023) means bottom left, depends on joystick orientation.
+      // joystick centered ideally at (512, 512), can fluctuate a fair bit so only moving servos if differs by over 100
       if (joy_x < 512 - joy_stick_threshold) {
         servo_angle_x += 0.1;
       }
@@ -286,8 +287,8 @@ void read_RF() {
 // writing via serial port to python whenever LB_state changes, so that the remote will also control whether python
 // plays a sound effect
 void write_serial() {
-  if (previous_LB != light_sound_on || Serial.isConnected() != previous_serial) {
-    Serial.println(light_sound_on);
+  if (previous_LB != light_sound_on || Serial.isConnected() != previous_serial) {                // checking when serial port is (dis)connected to python to fix a bug where python will/won't play the sound when it should/
+    Serial.println(light_sound_on);                                                              // shouldn't, because otherwise python doesn't see the starting state, only when it changes
     previous_LB = light_sound_on;
     previous_serial = Serial.isConnected();
   }

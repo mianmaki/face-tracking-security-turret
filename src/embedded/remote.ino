@@ -1,16 +1,15 @@
 #include <RF24.h>
-#include <SPI.h>
 #include <string.h>
 
 // pins for reading values
 int brightness_pin = A0;
 int volume_pin = A1;
-int joy_x_pin = A2;
-int joy_y_pin = A3;
-int CNS = 10;          // radio 
-int CE = 9;            // pins
+int joy_x_pin = A2;                               // apparently i essentially connected these wrong during development but for the orientation i'm holding the joystick it works specifically with the code like this
+int joy_y_pin = A3;                               // so in reality VRx is connected to A3 and vice versa on my setup, depending on what orientation you want to hold the joystick in you they might need to be swapped
+int CNS = 10;                                     // radio 
+int CE = 9;                                       // pins
 int read_servo_state = 4;
-int read_LB_state = 7; // LB = Light + Buzzer
+int read_LB_state = 7;                            // LB = Light + Buzzer
 
 RF24 radio(CE, CNS);
 
@@ -18,13 +17,16 @@ const byte address[6] = "00001";                  // radio address. same address
 char data[23];                                    // transmitted data has a max length of 22 characters
 
 void setup() {
-  Serial.begin(9600);                             // come to think of it this doesn't use serial comms at all, it was
-  pinMode(brightness_pin, INPUT);                 // only used for debugging earlier on but now it works so i'm not 
-  pinMode(volume_pin, INPUT);                     // touching it. maybe it'll summon demons into my code
+
+  pinMode(brightness_pin, INPUT);
+  pinMode(volume_pin, INPUT);
   pinMode(joy_x_pin, INPUT);
   pinMode(joy_y_pin, INPUT);
   pinMode(read_servo_state, INPUT);
   pinMode(read_LB_state, INPUT);
+
+  // preparing radio
+
   radio.begin();
   radio.stopListening();
   radio.openWritingPipe(address);
@@ -32,7 +34,9 @@ void setup() {
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
+
+  // reading raw pin values
+
   int brightness = analogRead(brightness_pin);
   int volume = analogRead(volume_pin);
   int joy_x = analogRead(joy_x_pin);
