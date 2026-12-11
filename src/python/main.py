@@ -75,7 +75,7 @@ previous_time = time.time()
 play_target_locked = True
 
 write_zero = True
-sound_state = 1
+sound_state = 0
 
 while True:
 
@@ -87,7 +87,7 @@ while True:
 
     frame = detect_face(frame)
 
-    out.write(frame)
+    out.write(frame) 
     cv2.imshow('Camera', frame)
 
     if face_detected:

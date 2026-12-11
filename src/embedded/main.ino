@@ -14,7 +14,8 @@ float servo_angle_y = -99999;         // for example 0 degrees. this makes it so
 bool face_detected = false;           
 bool face_tracking_on = true;         // corresponds to blue/red LED (upper) on the remote 
 bool light_sound_on = true;           // corresponds to blue/red LED (lower) on the remote
-int previous_LB = 1;                  // LB = Light + Buzzer. for write_serial() so it knows the previous state
+int previous_LB = 0;                  // LB = Light + Buzzer. for write_serial() so it knows the previous state
+int previous_serial = 0;
 
 const float max_freq_kHz = 2.0;       // alarm frequency cycles between 1.5-2.0 kHz
 const float min_freq_kHz = 1.5;
@@ -285,8 +286,9 @@ void read_RF() {
 // writing via serial port to python whenever LB_state changes, so that the remote will also control whether python
 // plays a sound effect
 void write_serial() {
-  if (previous_LB != light_sound_on) {
+  if (previous_LB != light_sound_on || Serial.isConnected() != previous_serial) {
     Serial.println(light_sound_on);
     previous_LB = light_sound_on;
+    previous_serial = Serial.isConnected();
   }
 }
