@@ -8,12 +8,12 @@ alarm sound upon detecting the face of a potential intruder. It also includes a 
 to control the turret in various ways.
 
 ## Features
-	- Accurate human face detection
-	- Accurate real-time 3D face tracking and automatic turret aiming
-	- Flashlight for illuminating the face, with adjustable brightness     	*
-	- Alarm sound with adjustable volume                                    *
-	- Manual turret aiming via joystick    	                                *
-	- Wireless remote control for adjusting turret parameters
+	• Accurate human face detection
+	• Accurate real-time 3D face tracking and automatic turret aiming
+	• Flashlight for illuminating the face, with adjustable brightness     	*
+	• Alarm sound with adjustable volume                                    *
+	• Manual turret aiming via joystick    	                                *
+	• Wireless remote control for adjusting turret parameters
 
 
 Sections marked with * are features controlled by the remote.
@@ -94,15 +94,15 @@ the servos is done similarly by reading analog values from the joystick module's
 ### C++ Parallel processes
 The ESP32 needs to execute various tasks simultaneously, including but not limited to:
 
-	- Reading serial data from Python
-	- Moving servo motors
-	- Driving flashlight with PWM
-	- Manually writing highs and lows to a GPIO pin to drive the buzzer
-	- Reading data from the remote
+	• Reading serial data from Python
+	• Moving servo motors
+	• Driving flashlight with PWM
+	• Manually writing highs and lows to a GPIO pin to drive the buzzer
+	• Reading data from the remote
 
-Particularly driving the buzzer requires strict timing, since times between each digital write are in the range of
+Particularly driving the buzzer requires strict timing, since times between each digital write are in the range of hundreds of
 microseconds. To make the ESP32 be able to do everything simultaneously, the program executes tasks in between each
-digital write, instead of waiting to get the timing right. To make the buzzer still sound clean, it needs to keep track
+digital write, instead of simply waiting to get the timing right. To make the buzzer still sound clean, it needs to keep track
 of the time between the previous digital write to be able to complete other pending tasks in the meantime and make it in time to do 
 the next digital write.
 
