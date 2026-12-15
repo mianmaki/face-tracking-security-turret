@@ -36,13 +36,13 @@ Parts marked with * are features controlled by the remote.
                                                     │
                                                     │
                                                     ▼
-									      ┌─────────────────┐	                ┌────────────────┐
+                                          ┌─────────────────┐	                ┌────────────────┐
                                           │      ESP32      │                   │ 	  Remote     │
-									      │GPIO             │      Wireless     │ Buttons        │
-									      │PWM              │◄──────────────────│ Potentiometers │
-									      │NRF24L01         │                   │ LEDs           │
-									      │Logic       	    │                   │ Joystick       │
-									      └─────────────────┘                   │ NRF24L01       │
+                                          │GPIO             │      Wireless     │ Buttons        │
+                                          │PWM              │◄──────────────────│ Potentiometers │
+                                          │NRF24L01         │                   │ LEDs           │
+                                          │Logic       	    │                   │ Joystick       │
+                                          └─────────────────┘                   │ NRF24L01       │
                                                     │                           └────────────────┘
                                                     │
                                                     │
@@ -53,7 +53,7 @@ Parts marked with * are features controlled by the remote.
                                    │                │                │
                                    ▼                ▼                ▼	
                                 ┌─────┐        ┌──────────┐       ┌──────┐  
-                                │Servo│		   │Flashlight│       │Buzzer│	    
+                                │Servo│        │Flashlight│       │Buzzer│	    
                                 └─────┘        └──────────┘       └──────┘	
 ```							   
 ## How it works
