@@ -37,7 +37,7 @@ Parts marked with * are features controlled by the remote.
                                                     │
                                                     ▼
                                           ┌─────────────────┐	                ┌────────────────┐
-                                          │      ESP32      │                   │ 	  Remote     │
+                                          │      ESP32      │                   │     Remote     │
                                           │GPIO             │      Wireless     │ Buttons        │
                                           │PWM              │◄──────────────────│ Potentiometers │
                                           │NRF24L01         │                   │ LEDs           │
