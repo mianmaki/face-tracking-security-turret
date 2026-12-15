@@ -27,34 +27,34 @@ Parts marked with * are features controlled by the remote.
                                        │     Python, OpenCV      │   playsound3  ┌────────────┐        
                                        │ Camera -> Face detection│──────────────►│Sound effect│ 
                                        │ Logic                   │               └────────────┘
-									   └─────────────────────────┘
+                                       └─────────────────────────┘
                                                     │
                                                     │
                                                     │
                                                     │Serial
-													│
-													│
-													│
-													▼
+                                                    │
+                                                    │
+                                                    │
+                                                    ▼
 									      ┌─────────────────┐	                ┌────────────────┐
-									      │      ESP32      │                   │ 	  Remote     │
+                                          │      ESP32      │                   │ 	  Remote     │
 									      │GPIO             │      Wireless     │ Buttons        │
 									      │PWM              │◄──────────────────│ Potentiometers │
-									      │NRF24L01		    │                   │ LEDs           │
+									      │NRF24L01         │                   │ LEDs           │
 									      │Logic       	    │                   │ Joystick       │
 									      └─────────────────┘                   │ NRF24L01       │
-													│                           └────────────────┘
-													│
-													│
-													│Controls
-													│
-													│
-								   ┌────────────────┼────────────────┐
-								   │                │                │
-								   ▼                ▼                ▼	
-								┌─────┐        ┌──────────┐       ┌──────┐  
-					            │Servo│		   │Flashlight│       │Buzzer│	    
-				                └─────┘        └──────────┘       └──────┘	
+                                                    │                           └────────────────┘
+                                                    │
+                                                    │
+                                                    │Controls
+                                                    │
+                                                    │
+                                   ┌────────────────┼────────────────┐
+                                   │                │                │
+                                   ▼                ▼                ▼	
+                                ┌─────┐        ┌──────────┐       ┌──────┐  
+                                │Servo│		   │Flashlight│       │Buzzer│	    
+                                └─────┘        └──────────┘       └──────┘	
 ```							   
 ## How it works
 
