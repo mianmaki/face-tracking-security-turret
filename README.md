@@ -11,7 +11,7 @@ to control the turret in various ways.
 	- Accurate real-time human face detection
 	- Accurate 3D face tracking and automatic turret aiming
 	- Flashlight for illuminating the face, with adjustable brightness     	*
-	- Alarm sound with adjustable volume               						*
+	- Alarm sound with adjustable volume                                    *
 	- Manual turret aiming via joystick    	                                *
 	- Wireless remote control for adjusting turret parameters
 
@@ -72,7 +72,7 @@ Using PySerial, we can transmit and receive data via the serial port, allowing t
 ### Flashlight
 The flashlight in question is the unscrewed head of an old UK4*AA flashlight. Since it wants to be powered from 6V, 
 the ESP32 controls its state as well as its brightness by driving a MOSFET gate with a PWM signal (with 2 NPNs, 
-since 3V3 isn't high enough to activate the MOSFET gate properly.)
+since 3V3 isn't high enough to activate the MOSFET gate properly)
 ### Alarm
 The alarm sound is created by driving a passive buzzer with an AC signal. In order to replicate an actual alarm sound,
 the frequency needs to be constantly changing over time (changing tone). In addition, the volume (square wave duty cycle)
