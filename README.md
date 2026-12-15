@@ -8,15 +8,15 @@ alarm sound upon detecting the face of a potential intruder. It also includes a 
 to control the turret in various ways.
 
 ## Features
-	- Accurate real-time human face detection
-	- Accurate 3D face tracking and automatic turret aiming
+	- Accurate human face detection
+	- Accurate real-time 3D face tracking and automatic turret aiming
 	- Flashlight for illuminating the face, with adjustable brightness     	*
 	- Alarm sound with adjustable volume                                    *
 	- Manual turret aiming via joystick    	                                *
 	- Wireless remote control for adjusting turret parameters
 
 
-Parts marked with * are features controlled by the remote.
+Sections marked with * are features controlled by the remote.
 
 ## Demonstration
 
@@ -93,6 +93,7 @@ a potentiometer dial, where the Arduino reads the analog value from the potentio
 the servos is done similarly by reading analog values from the joystick module's pins.
 ### C++ Parallel processes
 The ESP32 needs to execute various tasks simultaneously, including but not limited to:
+
 	- Reading serial data from Python
 	- Moving servo motors
 	- Driving flashlight with PWM
@@ -102,7 +103,7 @@ The ESP32 needs to execute various tasks simultaneously, including but not limit
 Particularly driving the buzzer requires strict timing, since times between each digital write are in the range of
 microseconds. To make the ESP32 be able to do everything simultaneously, the program executes tasks in between each
 digital write, instead of waiting to get the timing right. To make the buzzer still sound clean, it needs to keep track
-of the time between the previous digital write to be able to complete other pending tasks and make it in time to do 
+of the time between the previous digital write to be able to complete other pending tasks in the meantime and make it in time to do 
 the next digital write.
 
 ## Hardware
