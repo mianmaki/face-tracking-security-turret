@@ -8,12 +8,13 @@ alarm sound upon detecting the face of a potential intruder. It also includes a 
 to control the turret in various ways.
 
 ## Features
-	• Accurate human face detection
-	• Accurate real-time 3D face tracking and automatic turret aiming
-	• Flashlight for illuminating the face, with adjustable brightness     	*
-	• Alarm sound with adjustable volume                                    *
-	• Manual turret aiming via joystick    	                                *
-	• Wireless remote control for adjusting turret parameters
+
+ - Accurate human face detection
+ - Accurate real-time 3D face tracking and automatic turret aiming
+ - Flashlight for illuminating the face, with adjustable brightness         *
+ - Alarm sound with adjustable volume                                       *
+ - Manual turret aiming via joystick                                        *
+ - Wireless remote control for adjusting turret parameters
 
 
 Sections marked with * are features controlled by the remote.
