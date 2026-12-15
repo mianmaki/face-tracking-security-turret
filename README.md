@@ -95,11 +95,11 @@ the servos is done similarly by reading analog values from the joystick module's
 ### C++ Parallel processes
 The ESP32 needs to execute various tasks simultaneously, including but not limited to:
 
- • Reading serial data from Python
- • Moving servo motors
- • Driving flashlight with PWM
- • Manually writing highs and lows to a GPIO pin to drive the buzzer
- • Reading data from the remote
+ - Reading serial data from Python
+ - Moving servo motors
+ - Driving flashlight with PWM
+ - Manually writing highs and lows to a GPIO pin to drive the buzzer
+ - Reading data from the remote
 
 Particularly driving the buzzer requires strict timing, since times between each digital write are in the range of hundreds of
 microseconds. To make the ESP32 be able to do everything simultaneously, the program executes tasks in between each
