@@ -86,7 +86,7 @@ previous_time = time.time() - 8             # -8 to make sure it can play the au
 play_target_locked = True
 
 write_zero = True 
-sound_state = 1                  # identical to LB_state on the C++ code, determines whether audio is played
+sound_state = 1                  # similar to LB_state on the C++ code, determines whether audio is played
 
 while True:
 
