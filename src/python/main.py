@@ -49,7 +49,7 @@ def detect_face(img):
 
     face_cam = img
 
-    rectangle = haar_face_cascade.detectMultiScale(face_cam, scaleFactor = 1.1, minNeighbors = 7, minSize = (40, 40))
+    rectangle = haar_face_cascade.detectMultiScale(face_cam, scaleFactor = 1.1, minNeighbors = 9, minSize = (40, 40))
 
     for (x, y, w, h) in rectangle:
         face_center = (x + w / 2, y + h / 2)
@@ -82,11 +82,11 @@ fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 out = cv2.VideoWriter('output.mp4', fourcc, 20.0, (frame_width, frame_height))
 
 # measuring time since previous time audio played to prevent overlapping
-previous_time = time.time()
+previous_time = time.time() - 8             # -8 to make sure it can play the audio as soon as the program starts
 play_target_locked = True
 
 write_zero = True 
-sound_state = 0                  # identical to LB_state on the C++ code, determines whether audio is played
+sound_state = 1                  # identical to LB_state on the C++ code, determines whether audio is played
 
 while True:
 
@@ -191,7 +191,7 @@ while True:
         if write_zero:
             ser.write(b"0")                 # lets the ESP know that no face is detected
         write_zero = False
-        if time.time() - previous_time > 3: # checking to see if 3 seconds have passed since the last
+        if time.time() - previous_time > 8: # checking to see if 8 seconds have passed since the last
             play_target_locked = True       # time audio played, to prevent overlapping audio
 
 
