@@ -19,6 +19,7 @@ Sections marked with * are features controlled by the remote.
 ## Demonstration
 
 https://drive.google.com/file/d/1_KzD5nqMKDo5vPL7d8fYRtz-CWyAJIqR/view?usp=sharing
+
 https://drive.google.com/file/d/17l-WGN9NXKBPblyHM_epWLk5UYizc9Ti/view?usp=sharing
 
 An explanation of how to actually use the turret is written below.
@@ -154,7 +155,8 @@ Before mounting the servos, it's important that they're calibrated the right way
 
 Also, when building the turret circuit on a breadboard, it's good practice to place the buzzer and its corresponding wires physically far away from the other components (particularly the radio). Otherwise it may pick up noise and the sound of the buzzer won't be as clean as desired.
 
-<img width="3060" height="4080" alt="kuva" src="https://github.com/user-attachments/assets/4c4245f1-8b1b-4daa-bd20-d7b6b83adc2c" />
+<img width="576" height="550" alt="kuva" src="https://github.com/user-attachments/assets/9c225eec-6be2-4ce6-b5c9-1371407a18ec" />
+
 
 More pictures of the actual turret can be found in /images/.
 
