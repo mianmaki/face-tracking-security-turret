@@ -18,6 +18,9 @@ Sections marked with * are features controlled by the remote.
 
 ## Demonstration
 
+https://drive.google.com/file/d/1_KzD5nqMKDo5vPL7d8fYRtz-CWyAJIqR/view?usp=sharing
+https://drive.google.com/file/d/17l-WGN9NXKBPblyHM_epWLk5UYizc9Ti/view?usp=sharing
+
 An explanation of how to actually use the turret is written below.
 
 ## Operation
@@ -150,6 +153,11 @@ Unfortunately, you will need to do modifications to main.py, since the face trac
 Before mounting the servos, it's important that they're calibrated the right way. The pan servo has to have 0 degrees all the way to the left and 180 degrees all the way to the right. Tilt has to have 0 degrees all the way up and 180 degrees all the way down. The turret needs to be physically assembled to match the assumptions required to make the face tracking work. Mount the pan servo upright, with the tilt servo laying on its side mounted on the horn of the lower servo. The flashlight will then be mounted to the horn of the tilt servo. If using duct tape, like in my setup, ideally you don't want to have any connection between the body of the servo and whatever is mounted to its horn, since that will hinder/limit the motion of whatever is mounted to the horn. When making the circuit on a breadboard, ideally you'd make it so the turret isn't tilted in any way with respect to the breadboard, so you can place the breadboard completely horizontally.
 
 Also, when building the turret circuit on a breadboard, it's good practice to place the buzzer and its corresponding wires physically far away from the other components (particularly the radio). Otherwise it may pick up noise and the sound of the buzzer won't be as clean as desired.
+
+<img width="3060" height="4080" alt="kuva" src="https://github.com/user-attachments/assets/4c4245f1-8b1b-4daa-bd20-d7b6b83adc2c" />
+
+More pictures of the actual turret can be found in /images/.
+
 ### Hardware setup
 Power the ESP32 directly from the computer via USB cable. Connect an external 6V power supply to the power rails of the turret circuit, and an external 5V power supply to the remote circuit's power rails. In my setup, this is 4*AA batteries and a 9V battery connected to an Arduino power supply module respectively.
 ## License
