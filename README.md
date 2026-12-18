@@ -124,9 +124,15 @@ Turret
 
 <img width="2000" height="1414" alt="kuva" src="https://github.com/user-attachments/assets/1fb3d836-2314-4471-b4e7-5093d3941884" />
 
+
+
+
 Remote
 
 <img width="2000" height="1414" alt="kuva" src="https://github.com/user-attachments/assets/d2be4c95-a659-4db3-b7c5-32ea3c883b2c" />
+
+
+Schematics are also given in /kicad/.
 
 
 
