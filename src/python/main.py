@@ -6,12 +6,12 @@ from playsound3 import playsound
 
 ser = serial.Serial('COM7', 9600) # COM7 hardcoded, change if necessary
 
-webcam = cv2.VideoCapture(0) # 0 -> default webcam, change if necessary
+webcam = cv2.VideoCapture(0)  #0 -> default webcam, change if necessary
 
                                                           # my webcam resolution
 frame_width = int(webcam.get(cv2.CAP_PROP_FRAME_WIDTH))   # 640
 frame_height = int(webcam.get(cv2.CAP_PROP_FRAME_HEIGHT)) # 480
-                                                          # 4 : 3 ratio
+                                                          # 4 : 3 ratio on mine
 
 
 # fov calculation cuz i couldn't find the official values anywhere. measurement done via the following:
@@ -24,14 +24,19 @@ visible_width      = 1.436
 
 # actual values in rad                                           # Deg
 fov_x = 2 * math.atan(visible_width / (2 * distance_from_wall))  # 71.4
-fov_y = 3 / 4 * fov_x                                            # 53.5        # here i just hardcoded the ratio, can be changed to frame_height/frame_width on another setup
+fov_y = frame_height / frame_width * fov_x                       # 53.5 
 
+# if you know your webcam's FOV, comment out the above and uncomment the lines below, and input your own FOV values
+'''
+fov_x = your FOV (horizontal) here, in radians
+fov_y = your FOV (vertical) here, in radians
+'''
 # distances from webcam to corresponding servo, meters. this is for my setup, needs to be manually measured on other setups
-d_x = 0.20
-d_y = 0.16
+d_x = 0.20       # 20 cm
+d_y = 0.16       # 16 cm
 
 
-face_width = 0.137 # 13,7 cm, this is specifically my face width, can be changed, but the accuracy won't differ a lot
+face_width = 0.137 # 13,7 cm, this is specifically my face width, can be changed if you want to measure your own, but the accuracy won't differ a lot. honestly don't bother
 
 haar_face_cascade = cv2.CascadeClassifier((cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'))
 
@@ -83,7 +88,6 @@ play_target_locked = True
 write_zero = True 
 sound_state = 0                  # identical to LB_state on the C++ code, determines whether audio is played
 
-# i'm not gonna explain this part, just the standard opencv stuff to get the camera working
 while True:
 
     face_detected = False
