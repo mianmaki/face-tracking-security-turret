@@ -120,6 +120,16 @@ Particularly driving the buzzer requires strict timing, since times between each
 | Jumper wires | Enough | Connections |
 ### Schematic
 
+Turret
+
+<img width="2000" height="1414" alt="kuva" src="https://github.com/user-attachments/assets/1fb3d836-2314-4471-b4e7-5093d3941884" />
+
+Remote
+
+<img width="2000" height="1414" alt="kuva" src="https://github.com/user-attachments/assets/d2be4c95-a659-4db3-b7c5-32ea3c883b2c" />
+
+
+
 ## Installation & Setup
 As a warning, I don't recommend trying to replicate this project. The face tracking is heavily dependent on the computer and camera you're using and the functionality depends on how the breadboard is mechanically assembled and placed. If you try to build this yourself, you'll need to modify source code and do some tinkering to make it work with your setup, as well as actually having to physically build it yourself. Preferably consider the following as a further demonstration of how it works and how I made it, rather than a set of reproducible instructions.
 ### Installation & Software setup
