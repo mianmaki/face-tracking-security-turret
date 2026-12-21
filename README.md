@@ -105,7 +105,7 @@ Particularly driving the buzzer requires strict timing, since times between each
 | SG90 Servo | 2 | Turret movement |
 | UK4xAA Flashlight (Head) | 1 | Illumination |
 | IRLZ44N MOSFET | 1 | Flashlight switching |
-| NPN Transistor | 6 | 5 x 2n2222 + 1 x S8050. SR latch & MOSFET gate switching |
+| NPN Transistor | 6 | 5 x 2N2222 + 1 x S8050. SR latch & MOSFET gate switching |
 | LED | 4 | 2 x Red + 2 x Blue. Visual indication of states |
 | KY-006 Passive Buzzer | 1 | Alarm sound |
 | KY-023 Joystick Module | 1 | Manual turret control |
