@@ -124,8 +124,8 @@ while True:
         theta_R = find_theta(face_edge_R, frame_width, fov_x)
         theta_L = find_theta(face_edge_L, frame_width, fov_x)
 
-        both_left = face_edge_R - frame_width > 0 and face_edge_L - frame_width > 0
-        both_right = face_edge_R - frame_width < 0 and face_edge_L - frame_width < 0
+        both_left = face_edge_R - frame_width / 2 > 0 and face_edge_L - frame_width / 2 > 0
+        both_right = face_edge_R - frame_width / 2 < 0 and face_edge_L - frame_width / 2 < 0
 
         if both_left or both_right:
             face_angle = abs(theta_R - theta_L)
