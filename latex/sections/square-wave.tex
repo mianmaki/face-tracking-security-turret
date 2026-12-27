@@ -1,0 +1,48 @@
+% !TEX root = ../main.tex
+
+\section*{Calculating square wave high and low times}
+
+We want to manually create a square wave from a given duty cycle and frequency to drive a buzzer. To do this, we need to calculate the amount of time the signal spends being both high and low respectively. Regardless of the shape of the wave, the duty cycle will be the ratio of the high time to the low time, and frequency the inverse of the period, 
+
+\begin{align*}
+    T=\frac{1}{f},
+\end{align*}
+
+where the period $T$ is the amount of time between consecutive occurrences of the same point in the waveform's cycle, when the waveform repeats itself. Let $D$ be the duty cycle, $t_H$ be the amount of time the signal is high, and $t_L$ be the amount of time low.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/square-wave-times.png}
+    \caption{Square wave dimensions}
+    \label{fig:placeholder}
+\end{figure}
+
+Now we know that:
+
+\begin{align*}
+    D &= \frac{t_H}{t_H+t_L} \\
+    T &= \frac{1}{f}=t_H+t_L
+\end{align*}
+
+Solving for $t_H$ and $t_L$:
+
+\begin{align*}
+    D &= \frac{t_H}{T}, \quad \rightarrow \quad t_H=\frac{D}{f} \\
+    \frac{1}{f} &= t_H + t_L \\
+    &= \frac{D}{f} + t_L
+\end{align*}
+
+Solving for $t_L$:
+
+\begin{align*}
+    t_L &= \frac{1}{f}(1-D)
+\end{align*}
+
+And now for $t_H$:
+
+\begin{align*}
+    \frac{1}{f}&=t_H+t_L \\
+    t_H &= \frac{1}{f}-t_L
+\end{align*}
+
+Allowing us to figure out how much time the square wave should be high or low by knowing the desired duty cycle and frequency.

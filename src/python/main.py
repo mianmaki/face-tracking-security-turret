@@ -118,32 +118,23 @@ while True:
         theta_x = find_theta(face_center[0], frame_width, fov_x)
         theta_y = find_theta(face_center[1], frame_height, fov_y)
 
+        # check /latex/main.pdf to see what's going on here
 
         # Calculating distance from webcam to face
 
         theta_R = find_theta(face_edge_R, frame_width, fov_x)
         theta_L = find_theta(face_edge_L, frame_width, fov_x)
 
-        both_left = face_edge_R - frame_width / 2 > 0 and face_edge_L - frame_width / 2 > 0
-        both_right = face_edge_R - frame_width / 2 < 0 and face_edge_L - frame_width / 2 < 0
-
-        if both_left or both_right:
-            face_angle = abs(theta_R - theta_L)
-
-        else:
-            face_angle = abs(theta_R) + abs(theta_L)
-
+        face_angle = abs(theta_R - theta_L)
 
         face_distance_x = face_width / (2 * math.tan(face_angle / 2))
-        face_distance = face_distance_x / math.cos(abs(theta_y))
-        face_distance_y = face_distance_x * math.tan(abs(theta_y))
 
         # Calculating angles to turn servo to
 
-        # Horizontal, x
+        # Pan, x
 
-        triangle_opp_xy = face_distance_x * math.sin(math.pi / 2 - abs(theta_x))
-        triangle_adj_x = face_distance_x * math.cos(math.pi / 2 - abs(theta_x))
+        triangle_opp_xy = face_distance_x * math.cos(abs(theta_x))
+        triangle_adj_x = face_distance_x * math.sin(abs(theta_x))
 
         if face_center[0] > frame_width / 2:
             servo_angle_x = math.atan2(triangle_opp_xy, triangle_adj_x + d_x)
@@ -155,9 +146,9 @@ while True:
             servo_angle_x = math.pi - math.atan2(triangle_opp_xy, triangle_adj_x - d_x)
 
 
-        # Vertical, y
+        # Tilt, y
 
-        triangle_adj_y = triangle_opp_xy / math.tan(math.pi / 2 - abs(theta_y))
+        triangle_adj_y = triangle_opp_xy * math.tan(abs(theta_y))
         
         if face_center[1] < frame_height / 2:
             servo_angle_y = math.atan2(triangle_opp_xy, triangle_adj_y + d_y)
@@ -167,6 +158,8 @@ while True:
 
         elif triangle_adj_y > d_y:
             servo_angle_y = math.pi - math.atan2(triangle_opp_xy, triangle_adj_y - d_y)
+
+        # converting from radians to degrees
 
         servo_angle_x = round(180 / math.pi * servo_angle_x)
         servo_angle_y = round(180 / math.pi * servo_angle_y)

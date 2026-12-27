@@ -186,6 +186,9 @@ void update_buzzer() {
       frequency_kHz -= 0.0003;
     }
 
+    // the algebra is different than in the latex doc because i have genuinely no idea what i did to get this form
+    // when i did this a couple months ago but theyre algebraically the same and im not gonna change it here now to the simpler one
+    // i derived in the latex doc
     int low_time = (1 / (frequency_kHz * (duty_cycle / (1 - duty_cycle) + 1))) * 1000; // in microseconds
     int high_time = (1 / frequency_kHz - low_time / 1000.0) * 1000;                    // in microseconds
     

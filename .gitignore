@@ -79,14 +79,19 @@ Desktop.ini
 #Camera output
 *.mp4
 
-# Some random metadata for the sound file
-*:Zone.Identifier
-
 # Unnecessary KiCad stuff
 *.bak
 *.history/
 *.kicad_prl
 *.kicad_pcb
 *.lck
+
+# Unnecessary LaTeX stuff
+*.aux
+*.log
+*.synctex.gz
+*.fls
+*_latexmk
+*:Zone.Identifier
 
 # Most of this stuff is probably completely useless to have here but who cares it works i just asked for a .gitignore from chatgpt

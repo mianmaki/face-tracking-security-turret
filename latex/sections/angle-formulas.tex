@@ -1,0 +1,197 @@
+% !TEX root = ../main.tex
+
+\section*{Finding theta}
+
+Let $\theta$ be the angle between the face and the camera's optical axis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/theta-definition.png}
+    \caption{Face's position relative to the camera, determined by the angle $\theta$}
+    \label{fig:placeholder}
+\end{figure}
+
+Now let's consider the side lengths of the following triangle, which correspond to real distances between the camera and the face.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/a-and-b-distances.png}
+    \caption{Distances to face $a$ and $b$}
+    \label{fig:placeholder}
+\end{figure}
+
+The problem is, we have no information about what these distances are: we don't know how far away the face is. Consider instead some small distances $x$ and $h$ close to the camera, where $x$ can be thought of as some distance determined by individual pixels on the camera. Since we know the resolution of the camera, and we can measure which pixels the face lands on, we can use the ratio of these pixels and properties of similar triangles to find $\theta$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/x-and-h-distances.png}
+    \caption{Small distances $x$ and $h$, representing quantities of pixels}
+    \label{fig:placeholder}
+\end{figure}
+
+Let $\gamma$ be the FOV of the camera. Now let's let the face move from one edge of the camera to the other, between the points where it's still barely visible. Let's define $d$ as a horizontal distance between these two points, where $d$ is the resolution of the camera in 
+pixels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/fov-triangle.png}
+    \caption{Distance between two farthest locations where the face is still visible}
+    \label{fig:placeholder}
+\end{figure}
+
+Now we can let the face and with it $\theta$ move around in a circle, so that $\theta \in [0, \pm \frac{\gamma}{2}]$ is always confined in the triangle depicted in Figure 4. Let's also define horizontal coordinates so that 0 is at the left most edge of this triangle.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/circle-and-coordinates.png}
+    \caption{Coordinates so that a horizontal coordinate of 0 is left on the line, and a coordinate of $d$ at the right. The face is depicted as a point somewhere on the circular curve.}
+    \label{fig:placeholder}
+\end{figure}
+
+Let's define $P$ as the point where the line between the face and the camera crosses the horizontal line. Using this convention of coordinates, we can say that $P = (p, 0)$, where $p$ is the distance from the left edge to $P$. $P$ corresponds to the point on the screen where the face is seen. The program will directly tell us which pixel the face lands on, which will directly be the value of $p$. Now let's reintroduce the distances $x$ and $h$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/x-h-p.png}
+    \caption{Small distances $x, h, p$, corresponding to quantities of pixels}
+    \label{fig:placeholder}
+\end{figure}
+
+Now let's write $x = \frac{d}{2}-p$. Defining it like this means $x$ can be positive or negative, depending on which side the face is on. This reflects how $\theta$ is defined, being zero in the middle, and either positive or negative depending on the side it's on. It could also just as well be defined the other way, $x = p-\frac{d}{2}$, where the only difference would be which side corresponds to a positive and negative $\theta$. We'll use the first definition. \newline
+
+$p$ varies, depending on the location of the face. $h$, on the other hand, is a constant. By looking at the triangle from Figure 4, we can see that
+
+\begin{align*}
+    h&=\frac{d}{2 \tan{\frac{\gamma}{2}}},
+\end{align*}
+
+where $d$ and $\gamma$ are just constants determined by the camera.
+
+
+
+Now at any position of the face we can calculate 
+
+\begin{align*}
+    \tan{\theta} &= \frac{x}{h},
+\end{align*}
+
+By substituting $x = \frac{d}{2}-p$ and $h=\frac{d}{2 \tan{\frac{\gamma}{2}}}$, we get \begin{align*}
+    \tan{\theta} &= \frac{2(\frac{d}{2}-p)\tan{\frac{\gamma}{2}}}{d} \\ 
+\end{align*} 
+
+\begin{equation}
+    \theta = \tan^{-1}{\left(\frac{2(\frac{d}{2}-p)\tan{\frac{\gamma}{2}}}{d}\right) },
+\end{equation}
+
+allowing us to calculate $\theta$ for any visible point of interest using the resolution and FOV of the camera, as well as knowing the pixel the point is seen at. Notice that this formula only looks at a single dimension of the camera, and only gives an angle in the corresponding two-dimensional plane. We can separately figure out the vertical and horizontal FOVs of the camera, as well as the vertical and horizontal resolutions. The program will give us the exact coordinates the face lands on, both horizontal and vertical, so we can calculate two angles for $\theta$ (pan and tilt) and thus find the face in 3D space.
+
+
+
+\section*{Calculating servo angle}
+
+$\theta$ is not yet the angle we want to write to a servo motor, since the turret isn't attached to the camera. We want to place the turret to the side, so additional geometry is required. First, let's calculate the horizontal projection of the distance between the face and camera $L_x$. Let $\alpha$ be the horizontal angle the face is seen at. \newline
+
+Physically the angle $\alpha$ is determined by the two edges of the face from which light barely still reaches the camera, those being the visible edges of the face. Therefore, using Equation 1, we can now calculate $\theta$ for both edges separately, and use those to calculate $\alpha$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/face-angle-calc.png}
+    \caption{Angles $\theta_R, \theta_L$ corresponding to left and right sides of the face.}
+    \label{fig:placeholder}
+\end{figure}
+
+Note that whether adding or subtracting absolute values of $\theta$ gives us $\alpha$ depends on whether both edges of the face are on same or opposing sides of the camera's optical axis, or in other words, if $\theta_L$ and $\theta_R$ have opposing signs. However, since the sign of $\theta$ changes depending on which side the point is on, and because we only care about the absolute value of $\alpha$, we can find $\alpha$ in each situation:
+
+\begin{align*}
+    \alpha = \left|\theta_R-\theta_L\right|
+\end{align*}
+
+Now that we know $\alpha$, let $w$ be the width of the face.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/face-dimensions.png}
+    \caption{The face as seen from the camera, at the angle $\alpha$. This picture can be thought of as being taken from above, since $w$ is the width of the face.}
+    \label{fig:placeholder}
+\end{figure}
+
+Note that the distance we're calculating isn't the true distance to the face $L$, but its horizontal projection $L_x$, since $\alpha$ isn't dependent on the height of the face relative to the camera. \newline
+
+The face is drawn in the shape of a circle in the diagram for conceptual understanding of the geometry. Since $\alpha$ is defined by the two visible edges of the face, the true $w$ is going to be the straight-line distance between these two points. Fortunately, the true shape of a face actually makes this somewhat nice to work with, since the two visible edges of the face are typically going to be approximately at the cheekbones. Therefore, we can measure $w$ as the width between them. Note that this means the precise value of $L_x$ will be the projected distance to the imaginary line between the cheekbones, somewhere inside the face, instead of to the very outside of the face. \newline
+
+I've measured my own face width and used the corresponding value in the code, and since face widths typically deviate by only a few centimeters, the error when tracking someone else's face can be considered negligible. Therefore, we'll use a fixed value of $w$ for a fairly suitable approximation. \newline
+
+Now we can calculate
+
+\begin{align*}
+    L_x &= \frac{w}{2 \tan{\frac{\alpha}{2}}}
+\end{align*}
+
+By using the $\theta$ values for the center of the face, we could now easily solve for the true distance as well as the vertical projection, but we can just do all relevant calculations with $L_x$. \newline
+
+We want to place the turret to the right of the camera. The turret is shorter than the laptop above which the webcam sits, so it will also be below the camera. Let $d_x$ and $d_y$ be the horizontal and vertical distances between the camera and the corresponding servos, and let $\varphi_x$ and $\varphi_y$ be the angles between the turret, face and the camera's image plane. \newline
+
+Let's first look at relevant angles and distances in the horizontal projection, where we'll solve for pan. There are three different cases to take into account, depending on where the face is relative to both the turret and camera. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/case-1.png}
+    \caption{Case 1. Camera between face and turret.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{align*}
+    \varphi_x &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{L_x \sin{\left|\theta_x\right|}+d_x}\right)}
+\end{align*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/case-2.png}
+    \caption{Case 2. Face between camera and turret.}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{align*}
+    \varphi_x &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{d_x - L_x \sin{\left|\theta_x\right|}}\right)}
+\end{align*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/case-3.png}
+    \caption{Case 3. Turret between camera and face}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{align*}
+    \varphi_x &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{L_x \sin{\left|\theta_x\right|} - d_x}\right)}
+\end{align*}
+
+For cases 1 and 2, the final pan will be $\varphi_x$ directly, assuming the servo is calibrated so that $0 ^{\circ}$ is all the way to the left and $180 ^{\circ}$ all the way to the right. In case 3, the pan will be $\pi-\varphi_x$. \newline
+
+The geometry for solving tilt works exactly the same way, where $\theta_x$ is replaced by $\theta_y$, and $d_x$ by $d_y$. The side length opposite of $\frac{\pi}{2}-\left|\theta_y\right|$ when looking at the vertical projection is also $L_x \cos{\left|\theta_x\right|}$, since that's the distance between the face and image plane. The adjacent side length, which in the horizontal projection is $L_x \sin{\left|\theta_x\right|}$, can be solved in the vertical projection using the opposite side length and the tangent of $\theta_y$, so it will be
+
+\begin{align*}
+    L_x \cos{\left|\theta_x\right|} \tan{\left|\theta_y\right|}
+\end{align*}
+
+Now similarly we can solve for $\varphi_y$: \newline
+
+Case 1.
+
+\begin{align*}
+    \varphi_y &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{L_x \cos{\left|\theta_x\right|} \tan{\left|\theta_y\right|}+d_y}\right)}
+\end{align*}
+
+Case 2.
+
+\begin{align*}
+    \varphi_y &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{d_y - L_x \cos{\left|\theta_x\right|} \tan{\left|\theta_y\right|}}\right)}
+\end{align*}
+
+Case 3.
+
+\begin{align*}
+    \varphi_y &= \tan^{-1}{\left(\frac{L_x \cos{\left|\theta_x\right|}}{L_x \cos{\left|\theta_x\right|} \tan{\left|\theta_y\right|} - d_y}\right)}
+\end{align*}
+
+Where cases 1 and 2 have $\varphi_y$ giving the tilt angle directly, and for case 3 tilt is $\pi-\varphi_y$, assuming the servo is calibrated so that $0 ^{\circ}$ is at the top and $180 ^{\circ}$ at the bottom.
