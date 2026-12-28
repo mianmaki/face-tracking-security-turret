@@ -137,7 +137,6 @@ Schematics are also given in /kicad/.
 
 
 ## Installation & Setup
-As a warning, I don't recommend trying to replicate this project. The face tracking is heavily dependent on the computer and camera you're using and the functionality depends on how the breadboard is mechanically assembled and placed. If you try to build this yourself, you'll need to modify source code and do some tinkering to make it work with your setup, as well as actually having to physically build it yourself. Preferably consider the following as a further demonstration of how it works and how I made it, rather than a set of reproducible instructions.
 ### Installation & Software setup
  1. Download/clone the repository and open the project directory.
  2. Install the latest version of Python and install the python libraries listed in Dependencies. 
