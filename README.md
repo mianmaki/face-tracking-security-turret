@@ -72,13 +72,13 @@ If the remote is turned off, the default state is that both face tracking and li
 ## How it works
 
 ### Face detection with OpenCV
-OpenCV allows Python to control your computer's webcam with a machine learning algorithm, that is trained on data consisting of human faces, which makes it possible for the webcam to detect when a face is visible on the camera. Using a built-in function that detects the face also simultaneously returns coordinates of a rectangle drawn around it. Utilizing these coordinates as well as knowing the resolution and FOV of the camera allows us to use trigonometry to calculate the necessary angles to turn a servo motor to point in the direction of the face. To see how the relevant formulas are derived, see /latex/main.pdf .
+OpenCV allows Python to control your computer's webcam with a machine learning algorithm, that is trained on data consisting of human faces, which makes it possible for the webcam to detect when a face is visible on the camera. Using a built-in function that detects the face also simultaneously returns coordinates of a rectangle drawn around it. Utilizing these coordinates as well as knowing the resolution and FOV of the camera allows us to use trigonometry to calculate the necessary angles to turn a servo motor to point in the direction of the face. To see how the relevant formulas are derived, see ./latex/main.pdf .
 ### Serial communication between Python and ESP32
 Once the Python script has figured out what angle to turn the servo motors to, it needs to send that over to the ESP32 controlling them. This is achieved via serial communication by using a USB cable connecting the ESP32 to the computer. Using PySerial, we can transmit and receive data via the serial port, allowing the ESP32 to process the data accordingly.
 ### Flashlight
 The flashlight in question is the unscrewed head of an old UK4xAA flashlight. Since it wants to be powered from 6V, the ESP32 controls its state as well as its brightness by driving a MOSFET gate with a PWM signal This isn't done directly, but rather by controlling an NPN's base with the GPIO pin, which then pulls the 6V power supply to the MOSFET gate, since 3V3 isn't high enough to activate it properly.
 ### Alarm
-The alarm sound is created by driving a passive buzzer with an AC signal. In order to replicate an actual alarm sound, the frequency needs to be constantly changing over time (changing tone). In addition, the volume (square wave duty cycle) needs to also be adjustable. To achieve both of these, the ESP32 generates the according square wave manually by turning a GPIO pin high or low thousands of times per second. The formulas for calculating the shape of the square wave from frequency and duty cycle are derived in /latex/main.pdf .
+The alarm sound is created by driving a passive buzzer with an AC signal. In order to replicate an actual alarm sound, the frequency needs to be constantly changing over time (changing tone). In addition, the volume (square wave duty cycle) needs to also be adjustable. To achieve both of these, the ESP32 generates the according square wave manually by turning a GPIO pin high or low thousands of times per second. The formulas for calculating the shape of the square wave from frequency and duty cycle are derived in ./latex/main.pdf .
 ### Remote control
 Using two NRF24L01 modules, we can make 2 microcontrollers communicate wirelessly. The remote is equipped with an Arduino Uno, which reads voltages from the remote circuit, creates a message containing the desired turret parameters, and sends them to the ESP32.
 ### Adjusting parameters
@@ -132,7 +132,7 @@ Remote
 <img width="2000" height="1414" alt="kuva" src="https://github.com/user-attachments/assets/d2be4c95-a659-4db3-b7c5-32ea3c883b2c" />
 
 
-Schematics are also given in /kicad/.
+Schematics are also given in ./kicad/ .
 
 
 
@@ -142,7 +142,7 @@ Schematics are also given in /kicad/.
  2. Install the latest version of Python and install the python libraries listed in Dependencies. 
  3. Install either Arduino IDE or VSCode with PlatformIO. Install the ESP32 board support package. Install the necessary C++ libraries listed in Dependencies. 
  4. Using your platform of choice, select the appropriate ports for the Arduino (temporary, only for uploading) and the ESP32 (permanent, needs to stay connected while using the turret). Compile and upload main.ino to the ESP32 and remote.ino to the Arduino.
- 5. Once everything else is also set up, running main.py will turn on the turret. Be sure to run it from the same directory as where target-locked.mp3 is stored (/src/python/), since it won't recognize the file otherwise and return an error.
+ 5. Once everything else is also set up, running main.py will turn on the turret. Be sure to run it from the same directory as where target-locked.mp3 is stored (./src/python/), since it won't recognize the file otherwise and return an error.
 ### Dependencies
 Python:
 
@@ -173,7 +173,7 @@ Also, when building the turret circuit on a breadboard, it's good practice to pl
 <img width="576" height="550" alt="kuva" src="https://github.com/user-attachments/assets/9c225eec-6be2-4ce6-b5c9-1371407a18ec" />
 
 
-More pictures of the actual turret can be found in /images/.
+More pictures of the actual turret can be found in ./images/ .
 
 ### Hardware setup
 Power the ESP32 directly from the computer via USB cable. Connect an external 6V power supply to the power rails of the turret circuit, and an external 5V power supply to the remote circuit's power rails. In my setup, this is 4*AA batteries and a 9V battery connected to an Arduino power supply module respectively.
